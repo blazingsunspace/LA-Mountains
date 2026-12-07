@@ -1,30 +1,59 @@
-# React + TypeScript + Vite
+# LA Mountains
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single-page, multilingual landing site about mountains, built with React, TypeScript and Vite. It has a parallax hero, a history section, a climbing section with tabs and a carousel, and a schedule, with a language selector and a light / dark / custom theme switch.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Sections built as separate components: header and navigation, hero with parallax title, history, climb (tabs + carousel), schedule, footer
+- Translations in 8 locales: English (`en`, `en-US`), German, French, Italian, Arabic, and Serbian in Cyrillic and Latin script
+- Language detection in the browser and a language selector (i18next)
+- Light, dark and custom colour themes
+- Lazy-loaded images
+- Styles written in SCSS, one stylesheet per component
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+- React 18, TypeScript, Vite (SWC plugin)
+- i18next, react-i18next, i18next-browser-languagedetector, i18next-http-backend
+- Redux Toolkit, react-redux, redux-persist
+- React Router
+- Sass, styled-components
+- ESLint
 
-- Configure the top-level `parserOptions` property like this:
+## Getting started
 
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+```bash
+npm install
+npm run dev        # start the Vite dev server
+npm run build      # type-check and build to dist/
+npm run preview    # serve the production build locally
+npm run lint
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+## Translations
+
+Translation files live in `src/Translation/<locale>.json`.
+
+- `localazy.json` configures upload and download with the Localazy CLI.
+- `npm run poeditor:download:translations` downloads translations from POEditor. It reads `PO_EDITOR_API_KEY` and `PO_EDITOR_PROJECT_ID` from a `.env` file.
+
+## Project structure
+
+```
+LA-Mountains/
+├── index.html
+├── public/
+└── src/
+    ├── App.tsx              # router with the single Home route
+    ├── Pages/Home/          # the landing page
+    ├── Components/          # Header, Navigation, Mountain, History, Climb,
+    │                        # Tabs, Carousel, Schedule, Footer, ThemeSwitch,
+    │                        # LanguageSelector, i18n setup
+    ├── Translation/         # one JSON file per locale
+    ├── scripts/             # POEditor download script
+    └── assets/              # fonts and images
+```
+
+## License
+
+PolyForm Noncommercial 1.0.0 — see [LICENSE](LICENSE).
